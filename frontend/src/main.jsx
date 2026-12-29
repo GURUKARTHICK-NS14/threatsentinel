@@ -1,10 +1,25 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './index.css'
-import App from './App.jsx'
+﻿import { useEffect, useState } from "react";
+import { createRoot } from "react-dom/client";
+import App from "./App.jsx";
+import IocExplorer from "./IocExplorer.jsx";
+import "./index.css";
 
-createRoot(document.getElementById('root')).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+function Root() {
+  const [hash, setHash] = useState(location.hash);
+  useEffect(() => {
+    const change = () => setHash(location.hash);
+    window.addEventListener("hashchange", change);
+    return () => window.removeEventListener("hashchange", change);
+  }, []);
+  return (
+    <>
+      <nav className="flex gap-4 bg-slate-900 px-6 py-3 text-sky-400">
+        <a href="#threats">Threats</a>
+        <a href="#iocs">IOC Explorer</a>
+      </nav>
+      {hash === "#iocs" ? <IocExplorer /> : <App />}
+    </>
+  );
+}
+
+createRoot(document.getElementById("root")).render(<Root />);
