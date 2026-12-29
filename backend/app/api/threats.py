@@ -2,6 +2,7 @@ from flask import Blueprint
 from sqlalchemy import select
 
 from app.db import SessionLocal
+from app.verification.gate import evaluate
 from app.models import Report, ReportCve, VerificationHistory
 
 bp = Blueprint("threats", __name__, url_prefix="/api")
@@ -33,4 +34,6 @@ def threats():
         status = item["claims"].get("exploited", {}).get("status")
         return (status != "VERIFIED", item["cve_id"])
 
+    for item in items.values():
+        item["publication"] = evaluate(item)
     return {"threats": sorted(items.values(), key=exploited_first)}

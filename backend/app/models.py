@@ -58,3 +58,13 @@ class ReportCve(Base):
     report_id: Mapped[int] = mapped_column(ForeignKey("reports.id"), primary_key=True)
     cve_id: Mapped[str] = mapped_column(String(30), primary_key=True)
     evidence: Mapped[str] = mapped_column(Text)
+
+
+class Ioc(Base):
+    __tablename__ = "iocs"
+
+    report_id: Mapped[int] = mapped_column(ForeignKey("reports.id"), primary_key=True)
+    type: Mapped[str] = mapped_column(String(10), primary_key=True)
+    value: Mapped[str] = mapped_column(Text, primary_key=True)
+    raw: Mapped[str] = mapped_column(Text)
+    evidence: Mapped[str] = mapped_column(Text)

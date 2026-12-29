@@ -11,9 +11,11 @@ export default function App() {
 
   const [search, setSearch] = useState("");
   const [exploitedOnly, setExploitedOnly] = useState(false);
+  const [publishedOnly, setPublishedOnly] = useState(true);
   const isExploited = (t) => t.claims.exploited?.status === "VERIFIED";
   const shown = threats?.filter((t) =>
     (!exploitedOnly || isExploited(t)) &&
+    (!publishedOnly || t.publication.published) &&
     (t.cve_id + " " + t.articles.map((a) => a.title).join(" "))
       .toLowerCase().includes(search.toLowerCase()));
 
@@ -38,6 +40,11 @@ export default function App() {
             placeholder="Search CVE or title" value={search}
             onChange={(e) => setSearch(e.target.value)} />
           <label className="flex gap-2">
+            <input type="checkbox" checked={publishedOnly}
+              onChange={(e) => setPublishedOnly(e.target.checked)} />
+            Published only
+          </label>
+          <label className="flex gap-2">
             <input type="checkbox" checked={exploitedOnly}
               onChange={(e) => setExploitedOnly(e.target.checked)} />
             Exploited only
@@ -52,6 +59,9 @@ export default function App() {
               <Badge label="CVE exists" status={t.claims.exists?.status} />
               <Badge label="Exploitation" status={t.claims.exploited?.status} />
             </div>
+            {!t.publication.published && (
+              <p className="mt-2 text-sm text-amber-400">Held: {t.publication.held_reasons.join(", ")}</p>
+            )}
             <ul className="mt-3 space-y-2 text-sm">
               {t.articles.map((a) => (
                 <li key={a.url}>
