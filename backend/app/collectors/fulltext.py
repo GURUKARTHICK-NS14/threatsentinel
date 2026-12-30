@@ -23,6 +23,9 @@ def article_text(page):
     soup = BeautifulSoup(page, "html.parser")
     for tag in soup(["script", "style", "nav", "footer", "aside"]):
         tag.decompose()
+    for tag in soup(["span", "a", "strong", "em", "b", "i", "code", "u", "font", "mark"]):
+        tag.unwrap()
+    soup.smooth()
     blocks = [" ".join(n.get_text(" ").split())
               for n in soup.find_all(["article", "main"])]
     return cut_related(max(blocks, key=len, default=""))

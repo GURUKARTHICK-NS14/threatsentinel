@@ -54,6 +54,9 @@ and 0 missed (precision 0.98, recall 1.00). Manual labels were incomplete at fir
 and were completed from the article after seeing system output, so this was not blind.
 Host artifacts (paths, registry keys, tasks, mutexes) are not extracted.
 
+A split-tag extraction bug found by this test was fixed afterwards; this article
+now counts as development data.
+
 ## Limitations
 - No authentication; run on localhost only
 - Scheduled collection covers CISA KEV and NVD only
@@ -62,4 +65,5 @@ Host artifacts (paths, registry keys, tasks, mutexes) are not extracted.
 ## Not yet built
 LangGraph agent orchestration, semantic duplicate detection, JWT login,
 conversational hunting assistant
+
 
