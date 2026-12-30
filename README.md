@@ -49,6 +49,11 @@ CVEs 4/4, IOCs 24/24, ATT&CK IDs 16/16.
 The code was tuned on these articles and all IOCs come from one of them,
 so this is not a general accuracy figure. Verification decisions are not yet evaluated.
 
+Held-out article (n=1, code unchanged): IOC extraction matched 51, with 1 extra
+and 0 missed (precision 0.98, recall 1.00). Manual labels were incomplete at first
+and were completed from the article after seeing system output, so this was not blind.
+Host artifacts (paths, registry keys, tasks, mutexes) are not extracted.
+
 ## Limitations
 - No authentication; run on localhost only
 - Scheduled collection covers CISA KEV and NVD only
@@ -57,3 +62,4 @@ so this is not a general accuracy figure. Verification decisions are not yet eva
 ## Not yet built
 LangGraph agent orchestration, semantic duplicate detection, JWT login,
 conversational hunting assistant
+
