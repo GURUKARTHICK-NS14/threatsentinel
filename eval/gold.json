@@ -1,0 +1,42 @@
+[
+  {
+    "id": 8506,
+    "url": "https://unit42.paloaltonetworks.com/2026-insights-wrapped/",
+    "done": true,
+    "cves": [],
+    "iocs": [],
+    "techniques": []
+  },
+  {
+    "id": 8521,
+    "url": "https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/",
+    "done": true,
+    "cves": [],
+    "iocs": [],
+    "techniques": []
+  },
+  {
+    "id": 8522,
+    "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/",
+    "done": true,
+    "cves": [],
+    "iocs": ["43.162.217[.]241","43.162.133[.]89","119.28.10[.]96","101.32.76[.]2","43.132.115[.]221","43.132.131[.]52","43.162.132[.]81","101.32.72[.]225","43.132.193[.]105","43.154.207[.]124","129.226.120[.]225","43.135.41[.]35","43.135.19[.]148","43.129.162[.]44","43.135.87[.]132","43.135.15[.]21","43.132.198[.]185","43.132.192[.]10","101.32.202[.]214","124.156.107[.]54","43.159.193[.]195","150.109.104[.]46","101.32.207[.]229","129.226.67[.]248"],
+    "techniques": ["T1199","T1078.004","T1098.001","T1552.008","T1555.006","T1087.004","T1069.003","T1580","T1114.002","T1119"]
+  },
+  {
+    "id": 8523,
+    "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-node-js/",
+    "done": true,
+    "cves": ["CVE-2026-143945"],
+    "iocs": [],
+    "techniques": ["T1190","T1499.004","T1059.004","T1105","T1033","T1082"]
+  },
+  {
+    "id": 8507,
+    "url": "https://unit42.paloaltonetworks.com/dnssec-insights-acm-ccs-2026/",
+    "done": true,
+    "cves": ["CVE-2026-11721","CVE-2026-44690","CVE-2026-52688"],
+    "iocs": [],
+    "techniques": []
+  }
+]
