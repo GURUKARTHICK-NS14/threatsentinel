@@ -68,3 +68,13 @@ class Ioc(Base):
     value: Mapped[str] = mapped_column(Text, primary_key=True)
     raw: Mapped[str] = mapped_column(Text)
     evidence: Mapped[str] = mapped_column(Text)
+
+
+class ReportTechnique(Base):
+    __tablename__ = "report_techniques"
+
+    report_id: Mapped[int] = mapped_column(ForeignKey("reports.id"), primary_key=True)
+    technique_id: Mapped[str] = mapped_column(String(12), primary_key=True)
+    name: Mapped[str] = mapped_column(Text)
+    tactics: Mapped[str] = mapped_column(Text)
+    evidence: Mapped[str] = mapped_column(Text)
